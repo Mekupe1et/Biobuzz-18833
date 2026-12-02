@@ -8,7 +8,7 @@ import org.firstinspires.ftc.teamcode.subsystems.global.RobotVars.nominalVoltage
 import org.firstinspires.ftc.teamcode.util.MyOpModeManager
 
 object Robot : NextRobot {
-    var deltaVec = Vector(0.0, 0.0)
+    var targetVector = Vector(0.0, 0.0)
 
     private val controlHub by lazy { MyOpModeManager.hm.getAll(LynxModule::class.java)[0] }
     private var cachedVoltage = 12.0

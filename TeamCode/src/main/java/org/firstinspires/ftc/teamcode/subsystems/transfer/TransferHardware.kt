@@ -1,25 +1,23 @@
 package org.firstinspires.ftc.teamcode.subsystems.transfer
 
-import com.skeletonarmy.marrow.telemetry.FormatBuilder
-import com.skeletonarmy.marrow.telemetry.HtmlColor
-import com.skeletonarmy.marrow.telemetry.MarrowTelemetry
-import com.skeletonarmy.marrow.telemetry.modifiers.BoldModifier
 import dev.nextftc.hardware.actuators.NextMotor
 import dev.nextftc.hardware.actuators.NextServo
-import dev.nextftc.robot.Telemetry
+import dev.nextftc.hardware.sensors.NextDigitalSensor
 import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
 import org.firstinspires.ftc.teamcode.util.Subsystem
 
 object TransferHardware: Subsystem() {
-    val TransferMotor = NextMotor("tM")
-    val TransferGateServoSmall = NextServo("SS")
-    val TransferGateServoBig = NextServo("SB")
+    val transferMotor = NextMotor("tM")
+    val transferGateServoSmall = NextServo("SS")
+    val transferGateServoBig = NextServo("SB")
+    val transferDistanceSensor = NextDigitalSensor("ds")
+    private var wasTriggered = false
 
     fun setPower(power: Double) =
-        methodWarper { TransferMotor.throttle = power }
+        methodWarper { transferMotor.throttle = power }
 
-    fun setServoSmallGatePos(pose: Double) = methodWarper { TransferGateServoSmall.position = pose }
-    fun setServoBigGatePos(pose: Double) = methodWarper { TransferGateServoBig.position = pose }
+    fun setServoSmallGatePos(pose: Double) = methodWarper { transferGateServoSmall.position = pose }
+    fun setServoBigGatePos(pose: Double) = methodWarper { transferGateServoBig.position = pose }
     fun setTransferState(state: TransferState) =
         methodWarper { TransferVars.transferState = state }
 
@@ -28,11 +26,25 @@ object TransferHardware: Subsystem() {
 
     fun setTransferGateModeSmall(state: TransferGateState) =
         methodWarper { TransferVars.transferGateStateSmall = state }
-
+    fun getIsTriggered(): Boolean = methodWarper { transferDistanceSensor.isTriggered }
+    fun getIsIn(): Boolean = methodWarper {
+        val isTriggered = getIsTriggered()
+        val risingEdge = isTriggered && !wasTriggered
+        wasTriggered = isTriggered
+        risingEdge
+    }
+    fun manageBalls(){
+        if (getIsIn()) {
+            TransferVars.balls++
+        }
+    }
+    fun resetBalls() = methodWarper { TransferVars.balls = 0 }
+    fun getIsFull(): Boolean = methodWarper { TransferVars.balls >= TransferVars.maxBalls }
     override fun periodic() {
         setPower(TransferVars.transferPower)
         setServoSmallGatePos(TransferVars.transferGateModeSmall)
         setServoBigGatePos(TransferVars.transferGateModeBig)
+        manageBalls()
     }
     override fun telemetry() {
         HtmlTelemetry.log("Transfer Power: ${TransferVars.transferPower}")
