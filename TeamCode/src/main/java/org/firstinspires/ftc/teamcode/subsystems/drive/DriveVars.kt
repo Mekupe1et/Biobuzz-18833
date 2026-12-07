@@ -8,8 +8,6 @@ import com.pedropathing.math.Pose
 
 @Configurable
 object DriveVars {
-
-
     @JvmField var startingPose = Pose(72.0, 72.0, 0.0)
     @JvmField var finishingPose = Pose(0.0, 0.0, 0.0)
 

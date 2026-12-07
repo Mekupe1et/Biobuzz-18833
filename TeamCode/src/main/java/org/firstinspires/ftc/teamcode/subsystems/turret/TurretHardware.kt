@@ -5,7 +5,7 @@ import dev.nextftc.hardware.actuators.NextServo
 import dev.nextftc.units.radians
 import org.firstinspires.ftc.teamcode.subsystems.drive.DriveHardware
 import org.firstinspires.ftc.teamcode.subsystems.drive.DriveHardware.follower
-import org.firstinspires.ftc.teamcode.subsystems.global.Robot.targetVector
+import org.firstinspires.ftc.teamcode.subsystems.global.RobotVars.targetVector
 import org.firstinspires.ftc.teamcode.util.MyOpmode
 import org.firstinspires.ftc.teamcode.util.Subsystem
 import org.firstinspires.ftc.teamcode.util.Util.vectorAngle

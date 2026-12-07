@@ -5,8 +5,9 @@ import org.firstinspires.ftc.teamcode.subsystems.global.RobotCommands
 import org.firstinspires.ftc.teamcode.util.MyOpModeManager.gp1
 import org.firstinspires.ftc.teamcode.util.MyOpmode
 @TeleOp
-class telepop: MyOpmode() {
+class teleop: MyOpmode() {
     init {
-        gp1.a.onTrue(RobotCommands.intake)
+        gp1.leftBumper.onTrue(RobotCommands.intake)
+        gp1.rightBumper.onTrue(RobotCommands.shoot)
     }
 }

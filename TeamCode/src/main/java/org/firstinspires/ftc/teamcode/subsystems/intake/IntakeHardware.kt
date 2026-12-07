@@ -24,6 +24,9 @@ object IntakeHardware: Subsystem() {
         setPose(IntakeVars.intakeArmPos)
     }
 
+    override fun disabledPeriodic() {
+        IntakeCommands.openIntakeArm.schedule()
+    }
     override fun telemetry() {
         HtmlTelemetry.log("Intake State", IntakeVars.intakeState)
         HtmlTelemetry.log("Intake Power", IntakeVars.intakePower)

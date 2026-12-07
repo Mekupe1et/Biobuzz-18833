@@ -3,7 +3,6 @@ package org.firstinspires.ftc.teamcode.subsystems.shooter
 import androidx.core.math.MathUtils.clamp
 import dev.nextftc.hardware.actuators.NextMotor
 import dev.nextftc.hardware.actuators.NextServo
-import org.firstinspires.ftc.teamcode.subsystems.global.Robot.targetVector
 import org.firstinspires.ftc.teamcode.subsystems.global.Robot.normalizePower
 import org.firstinspires.ftc.teamcode.subsystems.turret.TurretHardware
 import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
