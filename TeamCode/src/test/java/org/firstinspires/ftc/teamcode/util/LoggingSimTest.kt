@@ -4,6 +4,7 @@ import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeState
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeVars
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferState
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferVars
+import org.firstinspires.ftc.teamcode.util.MyOpModeManager.gp1
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -37,12 +38,14 @@ class LoggingSimTest {
     private val logFolder = File("build/psikit-test")
     private lateinit var receiver: CapturingReceiver
     private var fakeTime = 0.0
-
     @Before
     fun startLogger() {
         logFolder.mkdirs()
         receiver = CapturingReceiver()
         fakeTime = 0.0
+
+        Logger.recordMetadata("Robot", "Decode");
+        Logger.recordMetadata("Mode", "TeleOp");
 
         Logger.reset()
         Logger.disableConsoleCapture()
@@ -67,6 +70,13 @@ class LoggingSimTest {
         HtmlTelemetry.recordPsiKit("Transfer State", TransferVars.transferState)
         HtmlTelemetry.recordPsiKit("Run Turret", loop % 2 == 0)
         HtmlTelemetry.recordPsiKit("Loop Count", loop)
+
+        //movement
+        var driveCmd = 0.5 - loop * 0.1
+        var turnCmd = 0.1 - loop * 0.1
+
+        HtmlTelemetry.recordOutput("Drive/Cmd/Forward", driveCmd)
+        HtmlTelemetry.recordOutput("Drive/Cmd/Turn", turnCmd)
 
         Logger.periodicAfterUser(0.0, 0.0)
     }

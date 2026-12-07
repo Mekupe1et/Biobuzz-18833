@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.util
 
+import android.R
 import com.skeletonarmy.marrow.telemetry.FormatBuilder
 import com.skeletonarmy.marrow.telemetry.MarrowTelemetry
 import com.skeletonarmy.marrow.telemetry.TelemetryModifier
@@ -78,6 +79,47 @@ object HtmlTelemetry {
         psiKitLines.clear()
     }
 
+    // pskit
+
+    fun recordOutput(caption: String, value: Any?) {
+        if (!Logger.isRunning()) return
+        val key = "$PSIKIT_PREFIX/$caption"
+        when (value) {
+            is Double -> Logger.recordOutput(key, value)
+            is Float -> Logger.recordOutput(key, value)
+            is Int -> Logger.recordOutput(key, value)
+            is Long -> Logger.recordOutput(key, value)
+            is Short -> Logger.recordOutput(key, value.toInt())
+            is Byte -> Logger.recordOutput(key, value.toInt())
+            is Number -> Logger.recordOutput(key, value.toDouble())
+            is Boolean -> Logger.recordOutput(key, value)
+            is DoubleArray -> Logger.recordOutput(key, value)
+            is IntArray -> Logger.recordOutput(key, value)
+            is BooleanArray -> Logger.recordOutput(key, value)
+            is Enum<*> -> Logger.recordOutput(key, value.name)
+            else -> Logger.recordOutput(key, value?.toString() ?: "null")
+        }
+    }
+
+    fun recordMetadata(caption: String, value: Any?) {
+        if (!Logger.isRunning()) return
+        val key = "$PSIKIT_PREFIX/Metadata/$caption"
+        when (value) {
+            is Double -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is Float -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is Int -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is Long -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is Short -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is Byte -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is Number -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is Boolean -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is DoubleArray -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is IntArray -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is BooleanArray -> Logger.recordMetadata(key, value?.toString() ?: "null")
+            is Enum<*> -> Logger.recordMetadata(key, value.name)
+            else -> Logger.recordMetadata(key, value?.toString() ?: "null")
+        }
+    }
     internal fun recordPsiKit(caption: String, value: Any?) {
         if (!Logger.isRunning()) return
         val key = "$PSIKIT_PREFIX/$caption"
