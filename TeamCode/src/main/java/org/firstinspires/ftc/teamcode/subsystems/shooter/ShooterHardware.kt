@@ -6,7 +6,7 @@ import dev.nextftc.hardware.actuators.NextServo
 import org.firstinspires.ftc.teamcode.subsystems.global.Robot.deltaVec
 import org.firstinspires.ftc.teamcode.subsystems.global.Robot.normalizePower
 import org.firstinspires.ftc.teamcode.subsystems.turret.TurretHardware
-import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
+import org.firstinspires.ftc.teamcode.util.TelemetryLogger
 import org.firstinspires.ftc.teamcode.util.Subsystem
 import kotlin.math.*
 
@@ -80,7 +80,7 @@ abstract class ShooterHardware(val turret: TurretHardware, val vars: ShooterVars
 
     override fun telemetry() {
         update()
-        HtmlTelemetry.addData("Shooter velocity", currentVelocity)
-        HtmlTelemetry.addData("Shooter target", vars.targetVelocity)
+        TelemetryLogger.addData("Shooter velocity", currentVelocity)
+        TelemetryLogger.addData("Shooter target", vars.targetVelocity)
     }
 }

@@ -5,7 +5,6 @@ import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeState
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeVars
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferState
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferVars
-import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -77,20 +76,20 @@ class LoggingSimTest {
         Logger.periodicBeforeUser()
 
         val sample = loop % 5
-        HtmlTelemetry.recordPsiKit("Battery", 12.5 - sample * 0.1)
-        HtmlTelemetry.recordPsiKit("Intake State", IntakeVars.intakeState)
-        HtmlTelemetry.recordPsiKit("Intake Power", IntakeVars.intakePower)
-        HtmlTelemetry.recordPsiKit("Transfer State", TransferVars.transferState)
-        HtmlTelemetry.recordPsiKit("Run Turret", loop % 2 == 0)
-        HtmlTelemetry.recordPsiKit("Loop Count", loop)
+        TelemetryLogger.recordPsiKit("Battery", 12.5 - sample * 0.1)
+        TelemetryLogger.recordPsiKit("Intake State", IntakeVars.intakeState)
+        TelemetryLogger.recordPsiKit("Intake Power", IntakeVars.intakePower)
+        TelemetryLogger.recordPsiKit("Transfer State", TransferVars.transferState)
+        TelemetryLogger.recordPsiKit("Run Turret", loop % 2 == 0)
+        TelemetryLogger.recordPsiKit("Loop Count", loop)
 
         //movement
         val driveCmd = 0.5 - sample * 0.1
         val turnCmd = 0.1 - sample * 0.1
 
-        HtmlTelemetry.recordOutput("Drive/Cmd/Forward", driveCmd)
-        HtmlTelemetry.recordOutput("Drive/Cmd/Turn", turnCmd)
-        HtmlTelemetry.recordOutput("Drive/Cmd/Pose", poseForLoop(loop))
+        TelemetryLogger.recordOutput("Drive/Cmd/Forward", driveCmd)
+        TelemetryLogger.recordOutput("Drive/Cmd/Turn", turnCmd)
+        TelemetryLogger.recordOutput("Drive/Cmd/Pose", poseForLoop(loop))
 
         Logger.periodicAfterUser(0.0, 0.0)
     }

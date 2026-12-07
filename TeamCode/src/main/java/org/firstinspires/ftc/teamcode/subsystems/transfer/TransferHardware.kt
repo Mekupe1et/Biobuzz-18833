@@ -1,13 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems.transfer
 
-import com.skeletonarmy.marrow.telemetry.FormatBuilder
-import com.skeletonarmy.marrow.telemetry.HtmlColor
-import com.skeletonarmy.marrow.telemetry.MarrowTelemetry
-import com.skeletonarmy.marrow.telemetry.modifiers.BoldModifier
 import dev.nextftc.hardware.actuators.NextMotor
 import dev.nextftc.hardware.actuators.NextServo
-import dev.nextftc.robot.Telemetry
-import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
+import org.firstinspires.ftc.teamcode.util.TelemetryLogger
 import org.firstinspires.ftc.teamcode.util.Subsystem
 
 object TransferHardware: Subsystem() {
@@ -35,10 +30,10 @@ object TransferHardware: Subsystem() {
         setServoBigGatePos(TransferVars.transferGateModeBig)
     }
     override fun telemetry() {
-        HtmlTelemetry.log("Transfer Power: ${TransferVars.transferPower}")
-        HtmlTelemetry.log("Transfer Gate Small State: ${TransferVars.transferGateStateSmall}")
-        HtmlTelemetry.log("Transfer Gate Small Position: ${TransferVars.transferGateModeSmall}")
-        HtmlTelemetry.log("Transfer Gate Big State: ${TransferVars.transferGateStateBig}")
-        HtmlTelemetry.log("Transfer Gate Big Position: ${TransferVars.transferGateModeBig}")
+        TelemetryLogger.log("Transfer Power: ${TransferVars.transferPower}")
+        TelemetryLogger.log("Transfer Gate Small State: ${TransferVars.transferGateStateSmall}")
+        TelemetryLogger.log("Transfer Gate Small Position: ${TransferVars.transferGateModeSmall}")
+        TelemetryLogger.log("Transfer Gate Big State: ${TransferVars.transferGateStateBig}")
+        TelemetryLogger.log("Transfer Gate Big Position: ${TransferVars.transferGateModeBig}")
     }
 }

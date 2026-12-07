@@ -1,6 +1,5 @@
 package org.firstinspires.ftc.teamcode.util
 
-import android.R
 import com.pedropathing.math.Pose
 import com.skeletonarmy.marrow.telemetry.FormatBuilder
 import com.skeletonarmy.marrow.telemetry.MarrowTelemetry
@@ -9,7 +8,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.psilynx.psikit.core.Logger
 import org.psilynx.psikit.ftc.PedroFollowerOdometryLogger
 
-object HtmlTelemetry {
+object TelemetryLogger {
     private const val PSIKIT_PREFIX = "Telemetry"
 
     private val backends: MutableSet<Telemetry> = mutableSetOf()
