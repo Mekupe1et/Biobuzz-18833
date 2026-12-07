@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.subsystems.transfer
 
 import com.pedropathing.ivy.commands.Commands.instant
+import com.pedropathing.ivy.groups.Groups.sequential
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferHardware.setTransferGateModeBig
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferHardware.setTransferGateModeSmall
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferHardware.setTransferState
@@ -14,4 +15,15 @@ object TransferCommands {
 
     val openGateSmall = instant { setTransferGateModeSmall(TransferGateState.OPEN) }
     val closeGateSmall = instant { setTransferGateModeSmall(TransferGateState.CLOSE) }
+
+    val closeGates = sequential(
+        closeGateSmall,
+        closeGateBig
+    )
+
+    val openGates = sequential(
+        openGateSmall,
+        openGateBig
+    )
+
 }

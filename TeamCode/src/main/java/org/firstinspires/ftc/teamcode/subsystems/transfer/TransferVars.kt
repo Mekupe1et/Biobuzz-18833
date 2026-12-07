@@ -1,7 +1,8 @@
 package org.firstinspires.ftc.teamcode.subsystems.transfer
 
 object TransferVars {
-
+    @JvmField var balls = 0
+    @JvmField val maxBalls = 4
     // motor work power
     @JvmField var transferPower = 1.0
     // motor stop power

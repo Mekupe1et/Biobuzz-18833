@@ -23,6 +23,9 @@ object IntakeHardware: Subsystem() {
         setPose(IntakeVars.intakeArmPos)
     }
 
+    override fun disabledPeriodic() {
+        IntakeCommands.openIntakeArm.schedule()
+    }
     override fun telemetry() {
         TelemetryLogger.log("Intake State", IntakeVars.intakeState)
         TelemetryLogger.log("Intake Power", IntakeVars.intakePower)

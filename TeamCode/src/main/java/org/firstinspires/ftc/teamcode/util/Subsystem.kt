@@ -11,6 +11,7 @@ abstract class Subsystem {
         subsystems.add(this)
     }
     var looptime = 0.0
+    private val methodWarperDepth = ThreadLocal<Int>()
     /** Called repeatedly while the OpMode is in the INIT phase. */
     open fun disabledPeriodic() {}
 
@@ -27,12 +28,19 @@ abstract class Subsystem {
 
     open fun pid(){}
 
-    inline fun <T> methodWarper(action: () -> T): T {
-        val startTime = getTimeStamp()
+    fun <T> methodWarper(action: () -> T): T {
+        val depth = methodWarperDepth.get() ?: 0
+        val startTime = if (depth == 0) getTimeStamp() else 0L
+        methodWarperDepth.set(depth + 1)
         return try {
             action()
         } finally {
-            addToTime(startTime)
+            if (depth == 0) {
+                methodWarperDepth.remove()
+                addToTime(startTime)
+            } else {
+                methodWarperDepth.set(depth)
+            }
         }
     }
 
