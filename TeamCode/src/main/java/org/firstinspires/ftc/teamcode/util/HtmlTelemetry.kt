@@ -1,11 +1,13 @@
 package org.firstinspires.ftc.teamcode.util
 
 import android.R
+import com.pedropathing.math.Pose
 import com.skeletonarmy.marrow.telemetry.FormatBuilder
 import com.skeletonarmy.marrow.telemetry.MarrowTelemetry
 import com.skeletonarmy.marrow.telemetry.TelemetryModifier
 import org.firstinspires.ftc.robotcore.external.Telemetry
 import org.psilynx.psikit.core.Logger
+import org.psilynx.psikit.ftc.PedroFollowerOdometryLogger
 
 object HtmlTelemetry {
     private const val PSIKIT_PREFIX = "Telemetry"
@@ -96,6 +98,12 @@ object HtmlTelemetry {
             is DoubleArray -> Logger.recordOutput(key, value)
             is IntArray -> Logger.recordOutput(key, value)
             is BooleanArray -> Logger.recordOutput(key, value)
+            is Pose -> PedroFollowerOdometryLogger.log(
+                name = caption,
+                xInches = value.x(),
+                yInches = value.y(),
+                headingRad = value.heading()
+            )
             is Enum<*> -> Logger.recordOutput(key, value.name)
             else -> Logger.recordOutput(key, value?.toString() ?: "null")
         }

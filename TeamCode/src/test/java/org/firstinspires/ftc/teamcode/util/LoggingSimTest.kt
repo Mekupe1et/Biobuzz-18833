@@ -1,10 +1,11 @@
 package org.firstinspires.ftc.teamcode.util
 
+import com.pedropathing.math.Pose
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeState
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeVars
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferState
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferVars
-import org.firstinspires.ftc.teamcode.util.MyOpModeManager.gp1
+import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
 import org.junit.After
 import org.junit.Assert.*
 import org.junit.Before
@@ -14,8 +15,13 @@ import org.psilynx.psikit.core.LogTable
 import org.psilynx.psikit.core.Logger
 import org.psilynx.psikit.core.rlog.RLOGWriter
 import java.io.File
+import kotlin.math.PI
 
 class LoggingSimTest {
+    companion object {
+        private const val SIMULATED_LOOP_COUNT = 250
+        private const val LOOP_PERIOD_SECONDS = 0.02
+    }
 
     private class CapturingReceiver : LogDataReceiver {
         val loops = mutableListOf<Map<String, Any?>>()
@@ -30,6 +36,12 @@ class LoggingSimTest {
                     "Transfer State" to telemetry.get("Transfer State", ""),
                     "Run Turret" to telemetry.get("Run Turret", false),
                     "Loop Count" to telemetry.get("Loop Count", -1),
+                    "Drive/Cmd/Forward" to telemetry.get("Drive/Cmd/Forward", Double.NaN),
+                    "Drive/Cmd/Turn" to telemetry.get("Drive/Cmd/Turn", Double.NaN),
+                    "Odometry Pose Logged" to
+                            (table.getSubtable("/Odometry").get("Pose2d") != null),
+                    "Pose X" to table.getSubtable("/Odometry/PedroInches").get("x", Double.NaN),
+                    "Pose Y" to table.getSubtable("/Odometry/PedroInches").get("y", Double.NaN),
                 )
             )
         }
@@ -61,10 +73,11 @@ class LoggingSimTest {
     }
 
     private fun simulateLoop(loop: Int) {
-        fakeTime += 0.02
+        fakeTime += LOOP_PERIOD_SECONDS
         Logger.periodicBeforeUser()
 
-        HtmlTelemetry.recordPsiKit("Battery", 12.5 - loop * 0.1)
+        val sample = loop % 5
+        HtmlTelemetry.recordPsiKit("Battery", 12.5 - sample * 0.1)
         HtmlTelemetry.recordPsiKit("Intake State", IntakeVars.intakeState)
         HtmlTelemetry.recordPsiKit("Intake Power", IntakeVars.intakePower)
         HtmlTelemetry.recordPsiKit("Transfer State", TransferVars.transferState)
@@ -72,13 +85,28 @@ class LoggingSimTest {
         HtmlTelemetry.recordPsiKit("Loop Count", loop)
 
         //movement
-        var driveCmd = 0.5 - loop * 0.1
-        var turnCmd = 0.1 - loop * 0.1
+        val driveCmd = 0.5 - sample * 0.1
+        val turnCmd = 0.1 - sample * 0.1
 
         HtmlTelemetry.recordOutput("Drive/Cmd/Forward", driveCmd)
         HtmlTelemetry.recordOutput("Drive/Cmd/Turn", turnCmd)
+        HtmlTelemetry.recordOutput("Drive/Cmd/Pose", poseForLoop(loop))
 
         Logger.periodicAfterUser(0.0, 0.0)
+    }
+
+    private fun poseForLoop(loop: Int): Pose {
+        val progress = loop.toDouble() / (SIMULATED_LOOP_COUNT - 1) * 4.0
+        val side = minOf(progress.toInt(), 3)
+        val sideProgress = progress - side
+        val sideLength = 48.0
+
+        return when (side) {
+            0 -> Pose(48.0 + sideLength * sideProgress, 48.0, 0.0)
+            1 -> Pose(96.0, 48.0 + sideLength * sideProgress, PI / 2.0)
+            2 -> Pose(96.0 - sideLength * sideProgress, 96.0, PI)
+            else -> Pose(48.0, 96.0 - sideLength * sideProgress, -PI / 2.0)
+        }
     }
 
     @Test
@@ -92,12 +120,13 @@ class LoggingSimTest {
         IntakeVars.intakePower = 0.75
         TransferVars.transferState = TransferState.ON
 
-        for (loop in 0 until 5) {
+        for (loop in 0 until SIMULATED_LOOP_COUNT) {
             simulateLoop(loop)
         }
         Logger.end()
 
-        assertEquals(5, receiver.loops.size)
+        assertEquals(SIMULATED_LOOP_COUNT, receiver.loops.size)
+        assertEquals(5.0, fakeTime, 1e-9)
 
         val first = receiver.loops.first()
         assertEquals(12.5, first["Battery"] as Double, 1e-5)
@@ -106,10 +135,23 @@ class LoggingSimTest {
         assertEquals("ON", first["Transfer State"])
         assertEquals(true, first["Run Turret"])
         assertEquals(0, first["Loop Count"])
+        assertEquals(0.5, first["Drive/Cmd/Forward"] as Double, 1e-5)
+        assertEquals(0.1, first["Drive/Cmd/Turn"] as Double, 1e-5)
+        assertEquals(true, first["Odometry Pose Logged"])
+        assertEquals(48.0, first["Pose X"] as Double, 1e-5)
+        assertEquals(48.0, first["Pose Y"] as Double, 1e-5)
+
+        val secondSide = receiver.loops[SIMULATED_LOOP_COUNT / 3]
+        assertEquals(96.0, secondSide["Pose X"] as Double, 1e-5)
+        assertTrue(secondSide["Pose Y"] as Double > 48.0)
 
         val last = receiver.loops.last()
         assertEquals(12.1, last["Battery"] as Double, 1e-5)
-        assertEquals(4, last["Loop Count"])
+        assertEquals(SIMULATED_LOOP_COUNT - 1, last["Loop Count"])
+        assertEquals(0.1, last["Drive/Cmd/Forward"] as Double, 1e-5)
+        assertEquals(-0.3, last["Drive/Cmd/Turn"] as Double, 1e-5)
+        assertEquals(48.0, last["Pose X"] as Double, 1e-5)
+        assertEquals(48.0, last["Pose Y"] as Double, 1e-5)
     }
 
     @Test
