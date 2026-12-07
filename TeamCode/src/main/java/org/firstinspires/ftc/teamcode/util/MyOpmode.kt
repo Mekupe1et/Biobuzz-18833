@@ -9,7 +9,6 @@ import com.skeletonarmy.marrow.telemetry.modifiers.ItalicModifier
 import dev.nextftc.hardware.lynx.NextLynxModule
 import dev.nextftc.robot.opmode.BlazeBulkReadHook
 import dev.nextftc.robot.opmode.BlazeOpMode
-import gay.zharel.fateweaver.flight.FlightRecorder
 import org.firstinspires.ftc.teamcode.subsystems.global.Robot
 import org.firstinspires.ftc.teamcode.subsystems.global.Robot.voltage
 import java.util.Locale
@@ -24,7 +23,6 @@ open class MyOpmode : BlazeOpMode(
         var totalLoopTime = 0.0
     }
     init {
-        HtmlTelemetry.addBackend(FlightRecorder)
         HtmlTelemetry.addBackend(PanelsTelemetry.ftcTelemetry)
     }
 

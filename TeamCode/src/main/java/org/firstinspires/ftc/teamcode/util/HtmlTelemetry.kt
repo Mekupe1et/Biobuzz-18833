@@ -4,10 +4,15 @@ import com.skeletonarmy.marrow.telemetry.FormatBuilder
 import com.skeletonarmy.marrow.telemetry.MarrowTelemetry
 import com.skeletonarmy.marrow.telemetry.TelemetryModifier
 import org.firstinspires.ftc.robotcore.external.Telemetry
+import org.psilynx.psikit.core.Logger
 
 object HtmlTelemetry {
+    private const val PSIKIT_PREFIX = "Telemetry"
+
     private val backends: MutableSet<Telemetry> = mutableSetOf()
     private val marrowTelemetry by lazy { MarrowTelemetry(MyOpModeManager.telemetry) }
+
+    private val psiKitLines = mutableListOf<String>()
 
     fun addBackend(telemetry: Telemetry) {
         backends.add(telemetry)
@@ -19,6 +24,7 @@ object HtmlTelemetry {
             backend.addData(caption, strValue)
         }
         marrowTelemetry.addData(caption, strValue, *modifiers)
+        recordPsiKit(caption, value)
     }
 
     fun addData(caption: String, formatBuilder: FormatBuilder) {
@@ -27,6 +33,7 @@ object HtmlTelemetry {
             backend.addData(caption, formatted)
         }
         marrowTelemetry.addData(caption, formatted)
+        recordPsiKit(caption, formatted)
     }
 
     fun addLine(line: Any?, vararg modifiers: TelemetryModifier) {
@@ -35,6 +42,7 @@ object HtmlTelemetry {
             backend.addLine(strLine)
         }
         marrowTelemetry.addData(null, strLine, *modifiers)
+        psiKitLines.add(strLine)
     }
 
     fun addLine(formatBuilder: FormatBuilder) {
@@ -43,6 +51,7 @@ object HtmlTelemetry {
             backend.addLine(formatted)
         }
         marrowTelemetry.addData(null, formatted)
+        psiKitLines.add(formatted)
     }
 
     fun log(caption: String, value: Any?, vararg modifiers: TelemetryModifier) {
@@ -62,5 +71,30 @@ object HtmlTelemetry {
             backend.update()
         }
         marrowTelemetry.update()
+
+        if (Logger.isRunning()) {
+            Logger.recordOutput("$PSIKIT_PREFIX/Lines", psiKitLines.toTypedArray())
+        }
+        psiKitLines.clear()
+    }
+
+    internal fun recordPsiKit(caption: String, value: Any?) {
+        if (!Logger.isRunning()) return
+        val key = "$PSIKIT_PREFIX/$caption"
+        when (value) {
+            is Double -> Logger.recordOutput(key, value)
+            is Float -> Logger.recordOutput(key, value)
+            is Int -> Logger.recordOutput(key, value)
+            is Long -> Logger.recordOutput(key, value)
+            is Short -> Logger.recordOutput(key, value.toInt())
+            is Byte -> Logger.recordOutput(key, value.toInt())
+            is Number -> Logger.recordOutput(key, value.toDouble())
+            is Boolean -> Logger.recordOutput(key, value)
+            is DoubleArray -> Logger.recordOutput(key, value)
+            is IntArray -> Logger.recordOutput(key, value)
+            is BooleanArray -> Logger.recordOutput(key, value)
+            is Enum<*> -> Logger.recordOutput(key, value.name)
+            else -> Logger.recordOutput(key, value?.toString() ?: "null")
+        }
     }
 }
