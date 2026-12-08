@@ -5,9 +5,12 @@ import dev.nextftc.hardware.actuators.NextServo
 import dev.nextftc.units.radians
 import org.firstinspires.ftc.teamcode.subsystems.drive.DriveHardware
 import org.firstinspires.ftc.teamcode.subsystems.drive.DriveHardware.follower
+import org.firstinspires.ftc.teamcode.subsystems.global.RobotVars.robotPose
 import org.firstinspires.ftc.teamcode.subsystems.global.RobotVars.targetVector
+import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
 import org.firstinspires.ftc.teamcode.util.MyOpmode
 import org.firstinspires.ftc.teamcode.util.Subsystem
+import org.firstinspires.ftc.teamcode.util.Util.rotateVector
 import org.firstinspires.ftc.teamcode.util.Util.vectorAngle
 import org.firstinspires.ftc.teamcode.util.Util.wrap360
 import kotlin.math.atan2
@@ -24,7 +27,7 @@ abstract class TurretHardware(val vars: TurretVars) : Subsystem() {
     private var lastSetPos = -1.0 // Track what we LAST sent to the hub
 
 
-    var targetVec = targetVector.minus(vars.turretPos)
+    var targetVec = targetVector.plus((rotateVector(vars.turretPos, robotPose.heading())))
 
     /**
      * Read all hardware ONCE at the start of the loop.
@@ -68,7 +71,7 @@ abstract class TurretHardware(val vars: TurretVars) : Subsystem() {
     fun update () = methodWarper{
         if (!vars.runTurret) return@methodWarper
         // 1. Snapshot robot state to local variables
-        val robotHeadingRad = follower.value.pose().heading().radians + (follower.value.twist().omega.radians * MyOpmode.totalLoopTime / 1000.0) + follower.value.twist().omega.radians * vars.rotationPred
+        val robotHeadingRad = robotPose.heading().radians + (follower.value.twist().omega.radians * MyOpmode.totalLoopTime / 1000.0) + follower.value.twist().omega.radians * vars.rotationPred
         val globalTargetAngleRad = vectorAngle(targetVec)
 
         var localAngleRad = globalTargetAngleRad - robotHeadingRad.magnitude
@@ -87,6 +90,20 @@ abstract class TurretHardware(val vars: TurretVars) : Subsystem() {
         vars.runTurret = true
         lastSetPos = -1.0
         vars.targetPosition = 180.0
+    }
+
+    override fun telemetry() {
+        HtmlTelemetry.addData("Turret Servo Pos", getPositionServo())
+        HtmlTelemetry.addData("Turret Target Angle", getTargetAngle())
+        HtmlTelemetry.addData("Turret Global Heading Target", getGlobalHeadingTarget())
+        HtmlTelemetry.addData("Turret Target Vector", targetVec)
+        HtmlTelemetry.addData("Turret Robot Heading", Math.toDegrees(robotPose.heading().radians.baseUnitMagnitude))
+        HtmlTelemetry.addData("Turret Global Target Angle", Math.toDegrees(vectorAngle(targetVec)))
+        HtmlTelemetry.addData("Turret Servo Range", vars.servoRange)
+        HtmlTelemetry.addData("Turret Servo Offset", vars.servoOffset)
+        HtmlTelemetry.addData("Turret Run Turret", vars.runTurret)
+        HtmlTelemetry.addData("Turret Turret Pos", vars.turretPos)
+        HtmlTelemetry.addData("Turret Rotation Prediction", vars.rotationPred)
     }
 
 }

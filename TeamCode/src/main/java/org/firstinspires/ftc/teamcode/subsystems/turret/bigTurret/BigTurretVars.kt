@@ -2,6 +2,7 @@ package org.firstinspires.ftc.teamcode.subsystems.turret.bigTurret
 
 import com.bylazar.configurables.annotations.Configurable
 import com.pedropathing.math.Vector
+import com.pedropathing.math.Vector2D
 import org.firstinspires.ftc.teamcode.subsystems.turret.TurretVars
 
 @Configurable
@@ -21,8 +22,8 @@ object BigTurretVars : TurretVars {
         get() = runTurretField
         set(value) { runTurretField = value }
 
-    @JvmField var turretPosField = Vector(0.0, 0.0)
-    override var turretPos: Vector
+    @JvmField var turretPosField = Vector(0.0, 0.0).toVector2D()
+    override var turretPos: Vector2D
         get() = turretPosField
         set(value) { turretPosField = value }
 

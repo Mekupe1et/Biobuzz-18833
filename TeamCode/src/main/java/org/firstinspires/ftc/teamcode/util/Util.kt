@@ -5,6 +5,8 @@ import com.pedropathing.math.Vector
 import com.pedropathing.math.Vector2D
 import dev.nextftc.robot.Telemetry
 import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
 
 object Util {
     fun roughlyEquals(pos1: Pose, pos2: Pose, threshold: Double): Boolean {
@@ -39,5 +41,9 @@ object Util {
     }
     fun vectorAngle(vec: Vector): Double {
         return atan2(vec.toVector2D().y(), vec.toVector2D().x())
+    }
+    //radians
+    fun rotateVector(vec: Vector2D, angel: Double): Vector2D{
+        return Vector(vec.x()* cos(angel) -vec.y()* sin(angel), vec.x()* sin(angel) +vec.y()* cos(angel)).toVector2D()
     }
 }
