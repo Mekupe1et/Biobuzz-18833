@@ -74,9 +74,11 @@ open class MyOpmode : BlazeOpMode(
                 )
         )
         Subsystem.subsystems.forEach {
+            TelemetryLogger.subsystemPrefix = it.javaClass.simpleName
             TelemetryLogger.log("--${it.javaClass.simpleName}--", BoldModifier())
             it.telemetry()
             TelemetryLogger.log("Subsystem Loop Time: ${it.looptime} ms", ItalicModifier())
+            TelemetryLogger.subsystemPrefix = ""
         }
         TelemetryLogger.log("Total Loop Time: ${String.format(Locale.US, "%.2f", totalLoopTime)} ms", BoldModifier())
         TelemetryLogger.update()

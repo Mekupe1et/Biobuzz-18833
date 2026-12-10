@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.util
 
+import com.bylazar.opmodecontrol.Plugin.activeOpMode
 import com.pedropathing.math.Pose
 import com.skeletonarmy.marrow.telemetry.FormatBuilder
 import com.skeletonarmy.marrow.telemetry.MarrowTelemetry
@@ -10,7 +11,7 @@ import org.psilynx.psikit.ftc.PedroFollowerOdometryLogger
 
 object TelemetryLogger {
     private const val PSIKIT_PREFIX = "Telemetry"
-
+    var subsystemPrefix = ""
     private val backends: MutableSet<Telemetry> = mutableSetOf()
     private val marrowTelemetry by lazy { MarrowTelemetry(MyOpModeManager.telemetry) }
 
@@ -25,8 +26,12 @@ object TelemetryLogger {
         for (backend in backends) {
             backend.addData(caption, strValue)
         }
-        marrowTelemetry.addData(caption, strValue, *modifiers)
-        recordPsiKit(caption, value)
+        if (activeOpMode != null) {
+            marrowTelemetry.addData(caption, strValue, *modifiers)
+        }
+
+        val path = if (subsystemPrefix.isBlank()) caption else "$subsystemPrefix/$caption"
+        recordOutput(path, value)
     }
 
     fun addData(caption: String, formatBuilder: FormatBuilder) {
@@ -35,7 +40,7 @@ object TelemetryLogger {
             backend.addData(caption, formatted)
         }
         marrowTelemetry.addData(caption, formatted)
-        recordPsiKit(caption, formatted)
+        recordOutput("$subsystemPrefix/$caption", formatted)
     }
 
     fun addLine(line: Any?, vararg modifiers: TelemetryModifier) {
@@ -125,25 +130,6 @@ object TelemetryLogger {
             is BooleanArray -> Logger.recordMetadata(key, value?.toString() ?: "null")
             is Enum<*> -> Logger.recordMetadata(key, value.name)
             else -> Logger.recordMetadata(key, value?.toString() ?: "null")
-        }
-    }
-    internal fun recordPsiKit(caption: String, value: Any?) {
-        if (!Logger.isRunning()) return
-        val key = "$PSIKIT_PREFIX/$caption"
-        when (value) {
-            is Double -> Logger.recordOutput(key, value)
-            is Float -> Logger.recordOutput(key, value)
-            is Int -> Logger.recordOutput(key, value)
-            is Long -> Logger.recordOutput(key, value)
-            is Short -> Logger.recordOutput(key, value.toInt())
-            is Byte -> Logger.recordOutput(key, value.toInt())
-            is Number -> Logger.recordOutput(key, value.toDouble())
-            is Boolean -> Logger.recordOutput(key, value)
-            is DoubleArray -> Logger.recordOutput(key, value)
-            is IntArray -> Logger.recordOutput(key, value)
-            is BooleanArray -> Logger.recordOutput(key, value)
-            is Enum<*> -> Logger.recordOutput(key, value.name)
-            else -> Logger.recordOutput(key, value?.toString() ?: "null")
         }
     }
 }

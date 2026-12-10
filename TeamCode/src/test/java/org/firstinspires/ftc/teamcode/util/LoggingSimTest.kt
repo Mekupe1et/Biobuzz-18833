@@ -48,7 +48,7 @@ class LoggingSimTest {
 
     private val logFolder = File("build/psikit-test")
     private lateinit var receiver: CapturingReceiver
-    private var fakeTime = 0.0
+    private var fakeTime = 1.0
     @Before
     fun startLogger() {
         logFolder.mkdirs()
@@ -76,20 +76,20 @@ class LoggingSimTest {
         Logger.periodicBeforeUser()
 
         val sample = loop % 5
-        TelemetryLogger.recordPsiKit("Battery", 12.5 - sample * 0.1)
-        TelemetryLogger.recordPsiKit("Intake State", IntakeVars.intakeState)
-        TelemetryLogger.recordPsiKit("Intake Power", IntakeVars.intakePower)
-        TelemetryLogger.recordPsiKit("Transfer State", TransferVars.transferState)
-        TelemetryLogger.recordPsiKit("Run Turret", loop % 2 == 0)
-        TelemetryLogger.recordPsiKit("Loop Count", loop)
+        TelemetryLogger.log("Battery", 12.5 - sample * 0.1)
+        TelemetryLogger.log("Intake State", IntakeVars.intakeState)
+        TelemetryLogger.log("Intake Power", IntakeVars.intakePower)
+        TelemetryLogger.log("Transfer State", TransferVars.transferState)
+        TelemetryLogger.log("Run Turret", loop % 2 == 0)
+        TelemetryLogger.log("Loop Count", loop)
 
         //movement
         val driveCmd = 0.5 - sample * 0.1
         val turnCmd = 0.1 - sample * 0.1
 
-        TelemetryLogger.recordOutput("Drive/Cmd/Forward", driveCmd)
-        TelemetryLogger.recordOutput("Drive/Cmd/Turn", turnCmd)
-        TelemetryLogger.recordOutput("Drive/Cmd/Pose", poseForLoop(loop))
+        TelemetryLogger.log("Drive/Cmd/Forward", driveCmd)
+        TelemetryLogger.log("Drive/Cmd/Turn", turnCmd)
+        TelemetryLogger.log("Drive/Cmd/Pose", poseForLoop(loop))
 
         Logger.periodicAfterUser(0.0, 0.0)
     }
