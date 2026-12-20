@@ -15,7 +15,7 @@ import org.firstinspires.ftc.teamcode.subsystems.global.Robot.voltage
 import java.util.Locale
 
 
-open class MyOpmode : BlazeOpMode(
+open class MyOpmode(private val disable: List<Subsystem> = emptyList()) : BlazeOpMode(
     Robot,
     BlazeBulkReadHook(NextLynxModule.Type.CONTROL_HUB, false),
     BlazeBulkReadHook(NextLynxModule.Type.EXPANSION_HUB, false),
@@ -26,6 +26,11 @@ open class MyOpmode : BlazeOpMode(
     init {
         HtmlTelemetry.addBackend(FlightRecorder)
         HtmlTelemetry.addBackend(PanelsTelemetry.ftcTelemetry)
+        Subsystem.subsystems.forEach {
+            if (disable.contains(it)) {
+                Subsystem.subsystems.remove(it)
+            }
+        }
     }
 
     override fun disabledPeriodic() = runLoopPhase({ disabledPeriodic() }) { playLoop() }
