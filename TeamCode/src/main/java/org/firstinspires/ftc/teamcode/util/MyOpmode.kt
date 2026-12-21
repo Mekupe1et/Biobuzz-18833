@@ -26,11 +26,6 @@ open class MyOpmode(private val disable: List<Subsystem> = emptyList()) : BlazeO
     init {
         HtmlTelemetry.addBackend(FlightRecorder)
         HtmlTelemetry.addBackend(PanelsTelemetry.ftcTelemetry)
-        Subsystem.subsystems.forEach {
-            if (disable.contains(it)) {
-                Subsystem.subsystems.remove(it)
-            }
-        }
     }
 
     override fun disabledPeriodic() = runLoopPhase({ disabledPeriodic() }) { playLoop() }
@@ -68,6 +63,8 @@ open class MyOpmode(private val disable: List<Subsystem> = emptyList()) : BlazeO
 
     private fun forEachSubsystem(action: Subsystem.() -> Unit) {
         Subsystem.subsystems.forEach { subsystem ->
+            if(disable.contains(subsystem))
+                return@forEach
             subsystem.methodWarper { subsystem.action() }
         }
     }
