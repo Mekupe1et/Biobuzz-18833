@@ -7,9 +7,9 @@ import org.firstinspires.ftc.teamcode.subsystems.drive.DriveHardware
 import org.firstinspires.ftc.teamcode.subsystems.drive.DriveHardware.follower
 import org.firstinspires.ftc.teamcode.subsystems.global.RobotVars.robotPose
 import org.firstinspires.ftc.teamcode.subsystems.global.RobotVars.targetVector
-import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
 import org.firstinspires.ftc.teamcode.util.MyOpmode
 import org.firstinspires.ftc.teamcode.util.Subsystem
+import org.firstinspires.ftc.teamcode.util.TelemetryLogger
 import org.firstinspires.ftc.teamcode.util.Util.rotateVector
 import org.firstinspires.ftc.teamcode.util.Util.vectorAngle
 import org.firstinspires.ftc.teamcode.util.Util.wrap360
@@ -93,17 +93,17 @@ abstract class TurretHardware(val vars: TurretVars) : Subsystem() {
     }
 
     override fun telemetry() {
-        HtmlTelemetry.addData("Turret Servo Pos", getPositionServo())
-        HtmlTelemetry.addData("Turret Target Angle", getTargetAngle())
-        HtmlTelemetry.addData("Turret Global Heading Target", getGlobalHeadingTarget())
-        HtmlTelemetry.addData("Turret Target Vector", targetVec)
-        HtmlTelemetry.addData("Turret Robot Heading", Math.toDegrees(robotPose.heading().radians.baseUnitMagnitude))
-        HtmlTelemetry.addData("Turret Global Target Angle", Math.toDegrees(vectorAngle(targetVec)))
-        HtmlTelemetry.addData("Turret Servo Range", vars.servoRange)
-        HtmlTelemetry.addData("Turret Servo Offset", vars.servoOffset)
-        HtmlTelemetry.addData("Turret Run Turret", vars.runTurret)
-        HtmlTelemetry.addData("Turret Turret Pos", vars.turretPos)
-        HtmlTelemetry.addData("Turret Rotation Prediction", vars.rotationPred)
+        TelemetryLogger.addData("Turret Servo Pos", getPositionServo())
+        TelemetryLogger.addData("Turret Target Angle", getTargetAngle())
+        TelemetryLogger.addData("Turret Global Heading Target", getGlobalHeadingTarget())
+        TelemetryLogger.addData("Turret Target Vector", targetVec)
+        TelemetryLogger.addData("Turret Robot Heading", Math.toDegrees(robotPose.heading().radians.baseUnitMagnitude))
+        TelemetryLogger.addData("Turret Global Target Angle", Math.toDegrees(vectorAngle(targetVec)))
+        TelemetryLogger.addData("Turret Servo Range", vars.servoRange)
+        TelemetryLogger.addData("Turret Servo Offset", vars.servoOffset)
+        TelemetryLogger.addData("Turret Run Turret", vars.runTurret)
+        TelemetryLogger.addData("Turret Turret Pos", vars.turretPos)
+        TelemetryLogger.addData("Turret Rotation Prediction", vars.rotationPred)
     }
 
 }

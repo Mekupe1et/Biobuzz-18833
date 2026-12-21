@@ -1,6 +1,7 @@
 package org.firstinspires.ftc.teamcode.util
 
 import com.pedropathing.math.Vector
+import com.pedropathing.math.Vector2D
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeState
 import org.firstinspires.ftc.teamcode.subsystems.intake.IntakeVars
 import org.firstinspires.ftc.teamcode.subsystems.transfer.TransferGateState
@@ -41,7 +42,7 @@ class DemoSimulationTest {
             override var servoRange: Double = 180.0
             override var rotationPred: Double = 1.0
             override var runTurret: Boolean = true
-            override var turretPos: Vector = Vector(0.0, 0.0)
+            override var turretPos: Vector2D = Vector(0.0, 0.0).toVector2D()
 
             override var servoOffset: Double = 0.0
             override var targetPosition: Double = 90.0

@@ -9,6 +9,7 @@ import com.skeletonarmy.marrow.telemetry.modifiers.ItalicModifier
 import dev.nextftc.hardware.lynx.NextLynxModule
 import dev.nextftc.robot.opmode.BlazeBulkReadHook
 import dev.nextftc.robot.opmode.BlazeOpMode
+import dev.nextftc.telemetry.ftc.FtcTelemetry
 import org.firstinspires.ftc.teamcode.subsystems.global.Robot
 import org.firstinspires.ftc.teamcode.subsystems.global.Robot.voltage
 import java.util.Locale
@@ -23,6 +24,10 @@ open class MyOpmode(private val disable: List<Subsystem> = emptyList()) : BlazeO
         var totalLoopTime = 0.0
     }
     init {
+        FtcTelemetry.config.driverStationPrefixes =
+            (listOf("/Battery", "/Telemetry") +
+                Subsystem.subsystems.map { "/${it.javaClass.simpleName}" })
+                .distinct()
         TelemetryLogger.addBackend(PanelsTelemetry.ftcTelemetry)
     }
 

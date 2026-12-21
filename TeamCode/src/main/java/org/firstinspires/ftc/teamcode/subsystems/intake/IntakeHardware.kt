@@ -3,8 +3,8 @@ package org.firstinspires.ftc.teamcode.subsystems.intake
 import com.skeletonarmy.marrow.telemetry.modifiers.BoldModifier
 import dev.nextftc.hardware.actuators.NextMotor
 import dev.nextftc.hardware.actuators.NextServo
-import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
 import org.firstinspires.ftc.teamcode.util.Subsystem
+import org.firstinspires.ftc.teamcode.util.TelemetryLogger
 
 object IntakeHardware: Subsystem() {
     val intakeMotor = NextMotor("intk_mtr")
@@ -28,9 +28,9 @@ object IntakeHardware: Subsystem() {
         IntakeCommands.openIntakeArm.schedule()
     }
     override fun telemetry() {
-        HtmlTelemetry.log("Intake State", IntakeVars.intakeState)
-        HtmlTelemetry.log("Intake Power", IntakeVars.intakePower)
-        HtmlTelemetry.log("Intake Arm Position", IntakeVars.intakeArmPos)
+        TelemetryLogger.log("Intake State", IntakeVars.intakeState)
+        TelemetryLogger.log("Intake Power", IntakeVars.intakePower)
+        TelemetryLogger.log("Intake Arm Position", IntakeVars.intakeArmPos)
     }
 
 }
