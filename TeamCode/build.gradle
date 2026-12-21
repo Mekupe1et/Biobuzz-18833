@@ -48,6 +48,11 @@ repositories {
     maven {
         url 'https://maven.anygeneric.dev/'
     }
+
+    //psikit
+    maven {
+        url 'https://repo.dairy.foundation/releases'
+    }
 }
 
 dependencies {
@@ -55,7 +60,6 @@ dependencies {
     implementation 'dev.nextftc.v2:control:0.3.0'
     implementation 'dev.nextftc.v2:hardware:0.3.0'
     implementation 'dev.nextftc.v2:robot:0.3.0'
-    implementation("gay.zharel.fateweaver:ftc:0.4.1")
     implementation("dev.frozenmilk.sinister:Sloth:0.3.2")
     implementation("com.bylazar.sloth:fullpanels:0.3.2+1.0.13")
     implementation 'com.skeletonarmyftc.marrow:core:1.2.4'
@@ -63,4 +67,8 @@ dependencies {
     implementation "dev.anygeneric:blazeftc_pedro3:0.1.67"
 
     testImplementation 'junit:junit:4.13.2'
+
+    // psikit
+    implementation 'org.psilynx.psikit:core:0.2.0'
+    implementation 'org.psilynx.psikit:ftc:0.2.0'
 }

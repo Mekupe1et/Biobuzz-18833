@@ -9,7 +9,6 @@ import com.skeletonarmy.marrow.telemetry.modifiers.ItalicModifier
 import dev.nextftc.hardware.lynx.NextLynxModule
 import dev.nextftc.robot.opmode.BlazeBulkReadHook
 import dev.nextftc.robot.opmode.BlazeOpMode
-import gay.zharel.fateweaver.flight.FlightRecorder
 import org.firstinspires.ftc.teamcode.subsystems.global.Robot
 import org.firstinspires.ftc.teamcode.subsystems.global.Robot.voltage
 import java.util.Locale
@@ -24,8 +23,7 @@ open class MyOpmode(private val disable: List<Subsystem> = emptyList()) : BlazeO
         var totalLoopTime = 0.0
     }
     init {
-        HtmlTelemetry.addBackend(FlightRecorder)
-        HtmlTelemetry.addBackend(PanelsTelemetry.ftcTelemetry)
+        TelemetryLogger.addBackend(PanelsTelemetry.ftcTelemetry)
     }
 
     override fun disabledPeriodic() = runLoopPhase({ disabledPeriodic() }) { playLoop() }
@@ -70,7 +68,7 @@ open class MyOpmode(private val disable: List<Subsystem> = emptyList()) : BlazeO
     }
 
     private fun forEachTelemetry() {
-        HtmlTelemetry.addData(
+        TelemetryLogger.addData(
             "Battery", voltage, ConditionalModifier(
                  { voltage < 11.0 },
                 ColorModifier(HtmlColor.RED),
@@ -78,12 +76,14 @@ open class MyOpmode(private val disable: List<Subsystem> = emptyList()) : BlazeO
                 )
         )
         Subsystem.subsystems.forEach {
-            HtmlTelemetry.log("--${it.javaClass.simpleName}--", BoldModifier())
+            TelemetryLogger.subsystemPrefix = it.javaClass.simpleName
+            TelemetryLogger.log("--${it.javaClass.simpleName}--", BoldModifier())
             it.telemetry()
-            HtmlTelemetry.log("Subsystem Loop Time: ${it.looptime} ms", ItalicModifier())
+            TelemetryLogger.log("Subsystem Loop Time: ${it.looptime} ms", ItalicModifier())
+            TelemetryLogger.subsystemPrefix = ""
         }
-        HtmlTelemetry.log("Total Loop Time: ${String.format(Locale.US, "%.2f", totalLoopTime)} ms", BoldModifier())
-        HtmlTelemetry.update()
+        TelemetryLogger.log("Total Loop Time: ${String.format(Locale.US, "%.2f", totalLoopTime)} ms", BoldModifier())
+        TelemetryLogger.update()
     }
 
     /** Called repeatedly while the OpMode is in the INIT phase. */

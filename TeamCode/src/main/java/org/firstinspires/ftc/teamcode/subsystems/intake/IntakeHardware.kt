@@ -1,15 +1,14 @@
 package org.firstinspires.ftc.teamcode.subsystems.intake
 
 import com.skeletonarmy.marrow.telemetry.modifiers.BoldModifier
-import dev.nextftc.hardware.RobotController
 import dev.nextftc.hardware.actuators.NextMotor
 import dev.nextftc.hardware.actuators.NextServo
 import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
 import org.firstinspires.ftc.teamcode.util.Subsystem
 
 object IntakeHardware: Subsystem() {
-    val intakeMotor = NextMotor(RobotController.expansionHub, 0)
-    val intakeArmServo = NextServo(RobotController.expansionHub, 1)
+    val intakeMotor = NextMotor("intk_mtr")
+    val intakeArmServo = NextServo("intk_arm")
 
     //raw interactions
     fun setPower(power: Double) = methodWarper { intakeMotor.throttle = power }
