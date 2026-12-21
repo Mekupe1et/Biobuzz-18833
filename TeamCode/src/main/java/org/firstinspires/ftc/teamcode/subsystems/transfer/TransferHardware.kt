@@ -1,5 +1,6 @@
 package org.firstinspires.ftc.teamcode.subsystems.transfer
 
+import dev.nextftc.hardware.RobotController
 import dev.nextftc.hardware.actuators.NextMotor
 import dev.nextftc.hardware.actuators.NextServo
 import dev.nextftc.hardware.sensors.NextDigitalSensor
@@ -7,10 +8,10 @@ import org.firstinspires.ftc.teamcode.util.HtmlTelemetry
 import org.firstinspires.ftc.teamcode.util.Subsystem
 
 object TransferHardware: Subsystem() {
-    val transferMotor = NextMotor("tM")
-    val transferGateServoSmall = NextServo("SS")
-    val transferGateServoBig = NextServo("SB")
-    val transferDistanceSensor = NextDigitalSensor("ds")
+    val transferMotor = NextMotor(RobotController.expansionHub, 0)
+    val transferGateServoSmall = NextServo(RobotController.controlHub, 1)
+    val transferGateServoBig = NextServo(RobotController.controlHub, 2)
+    val transferDistanceSensor = NextDigitalSensor(RobotController.controlHub, 3)
     private var wasTriggered = false
 
     fun setPower(power: Double) =
